@@ -770,56 +770,24 @@ select {
   }
 }
 
-:root {
-  --primary: #725793;
-  --dark: #3f315b;
-  --background: #fbf8fd;
-  --ink: #3f3154;
-  --surface: #ebe2f6;
-  --muted: #69577e;
-  --button-text: #fff;
-}
-.peludo {
-  --button-radius: 70px;
-  --image-radius: 50% 50% 26px 26px;
-  --card-radius: 28px;
-  --icon-radius: 50%;
-  --card-bg: #fff;
-}
-.peludo-hero {
-  background: #eee6f6;
-}
-.peludo h1,
-.peludo h2 {
-  font-family: var(--serif), Georgia, serif;
-  font-weight: 600;
-  line-height: 1.02;
-}
-.peludo .photo {
-  border: 10px solid #fff;
-}
-.peludo .offer-grid {
-  grid-template-columns: repeat(2, 1fr);
-}
-.peludo .editorial {
-  border-bottom: 1px solid #e0cfe9;
-}
-@media (max-width: 700px) {
-  .peludo .offer-grid {
-    grid-template-columns: 1fr;
-  }
-}
-.info-stack {
+/* Blocos auxiliares de estrutura (cada tema os personaliza abaixo) */
+.info-stack,
+.pickup-flow,
+.clinical-list {
   display: grid;
   gap: 1rem;
 }
-.info-stack > div {
+.info-stack > div,
+.pickup-flow > div,
+.clinical-list > div {
   padding: 1.2rem;
   border: 1px solid color-mix(in srgb, var(--ink) 17%, transparent);
   border-radius: var(--card-radius, 14px);
-  background: var(--background);
+  background: var(--card-bg, var(--background));
 }
-.info-stack p {
+.info-stack p,
+.pickup-flow p,
+.clinical-list p {
   margin-top: 0.5rem;
   color: var(--muted);
 }
@@ -839,18 +807,127 @@ select {
   .editorial {
     grid-template-columns: 1fr;
   }
-  .hero-inner:has(> .photo:first-child) > .hero-copy {
-    grid-row: 1;
+}
+
+footer .btn.btn-secondary {
+  background: transparent;
+  color: inherit;
+  border-color: currentColor;
+  box-shadow: none;
+}
+footer .btn.btn-secondary:hover {
+  background: transparent;
+  color: inherit;
+  transform: none;
+  text-decoration: underline;
+}
+
+/* Menu do celular: abre com mola a partir do botão e os links entram em cascata;
+   o link atual vira uma pílula (mesmo recurso de "rótulo que se expande" do app de orçamentos). */
+@media (max-width: 700px) {
+  nav {
+    --mola: cubic-bezier(0.22, 1, 0.36, 1);
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.35rem;
+    visibility: hidden;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(-10px) scale(0.94);
+    transform-origin: top right;
+    transition:
+      opacity 0.18s ease,
+      transform 0.18s ease-in,
+      visibility 0s;
   }
-  .hero-inner:has(> .photo:first-child) > .photo {
-    grid-row: 2;
+  nav.open {
+    visibility: visible;
+    pointer-events: auto;
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.2s ease,
+      transform 0.45s var(--mola),
+      visibility 0s;
+  }
+  nav a {
+    border-bottom: 0;
+    border-radius: 999px;
+    padding: 0.7rem 1rem;
+    opacity: 0;
+    transform: translateX(-12px);
+    transition:
+      opacity 0.15s ease,
+      transform 0.15s ease,
+      background-color 0.25s ease;
+  }
+  nav.open a {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.3s ease calc(var(--i, 0) * 55ms + 80ms),
+      transform 0.45s var(--mola) calc(var(--i, 0) * 55ms + 80ms),
+      background-color 0.25s ease;
+  }
+  nav a:nth-child(2) { --i: 1; }
+  nav a:nth-child(3) { --i: 2; }
+  nav a:nth-child(4) { --i: 3; }
+  nav a:nth-child(5) { --i: 4; }
+  nav a:nth-child(6) { --i: 5; }
+  nav a[aria-current="page"] {
+    background: color-mix(in srgb, var(--primary) 16%, transparent);
+  }
+  nav a:active {
+    transform: scale(0.97);
+  }
+}
+@media (max-width: 700px) and (prefers-reduced-motion: reduce) {
+  nav,
+  nav.open,
+  nav a,
+  nav.open a {
+    transition: none;
+    transform: none;
   }
 }
 
-@media (max-width: 700px) {
-  .peludo .hero-inner {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-    min-height: 0;
-  }
-}
+/* Pet Peludo — fofura: violeta e lavanda, formas de pelo/blob, tipografia arredondada. */
+:root { --primary: #6d3fc0; --dark: #2f1a5c; --background: #faf6ff; --ink: #2f1a5c; --surface: #eadcff; --muted: #594a7e; --button-text: #fff; }
+.peludo { --button-radius: 999px; --image-radius: 58% 42% 55% 45% / 48% 56% 44% 52%; --card-radius: 36px; --icon-radius: 50% 40% 50% 40%; --footer-bg: #2a1654; --card-bg: #fff; }
+.peludo h1, .peludo h2, .peludo h3, .peludo .brand strong { font-family: var(--serif), "Trebuchet MS", sans-serif; font-weight: 700; letter-spacing: -0.01em; }
+.peludo h1 { font-size: clamp(3rem, 6.2vw, 5.6rem); line-height: 1; max-width: 11ch; }
+.peludo h2 { font-size: clamp(2rem, 3.8vw, 3.2rem); }
+.peludo .eyebrow { background: #fff; color: var(--primary); padding: .3rem .9rem; border-radius: 999px; border: 2px solid var(--surface); font-weight: 700; }
+.peludo .btn { font-weight: 700; }
+.peludo .btn-secondary { border: 2px solid var(--primary); color: var(--primary); }
+.peludo .btn-secondary:hover { background: var(--primary); color: #fff; }
+.peludo .demo-notice { background: #20103f; }
+.peludo header { background: var(--background); border-bottom: 0; }
+.peludo .brand-mark { border-radius: 50% 40% 50% 40%; }
+.peludo nav a[aria-current="page"], .peludo nav a:hover { border-color: #b892ff; }
+.peludo-hero { background: var(--surface); position: relative; overflow: hidden; border-radius: 0 0 64px 64px; padding-bottom: 3rem; }
+.peludo-hero::before { content: ""; position: absolute; left: -90px; bottom: -120px; width: 320px; height: 320px; border-radius: 58% 42% 55% 45%; background: #d8c2ff; }
+.peludo-hero .hero-inner { position: relative; }
+.peludo-hero .hero-description { color: var(--ink); }
+.peludo-hero .photo { box-shadow: 0 0 0 12px #fff; margin: 12px; }
+.peludo-hero .photo figcaption { border-radius: 999px; left: 14%; right: 14%; bottom: 7%; }
+.peludo .offer-card { border: 0; box-shadow: 0 8px 0 #eadcff; padding: 1.8rem 1.6rem; }
+.peludo .offer-card:nth-child(3n+2) { border-radius: 36px 60px 36px 60px; background: #f4ecff; }
+.peludo .offer-card:nth-child(3n) { border-radius: 60px 36px 60px 36px; }
+.peludo .offer-icon { background: var(--primary); color: #fff; }
+.peludo .offer-card .tag { color: var(--primary); font-weight: 700; }
+.peludo .editorial { background: #fff; border-radius: 48px; box-shadow: 0 8px 0 #eadcff; padding: clamp(1.8rem, 4vw, 3.4rem); margin-block: 2rem; }
+.peludo .process { background: var(--background); }
+.peludo .steps { counter-reset: passo; }
+.peludo .steps li { counter-increment: passo; background: #fff; border: 0; border-radius: 36px; padding: 1.5rem; box-shadow: 0 8px 0 #eadcff; }
+.peludo .steps .step-icon { display: none; }
+.peludo .steps li::before { content: counter(passo); display: grid; place-items: center; width: 3.2rem; height: 3.2rem; margin-bottom: .8rem; background: #b892ff; color: #2f1a5c; border-radius: 58% 42% 55% 45%; font-family: var(--serif); font-weight: 700; font-size: 1.3rem; }
+.peludo .contact-panel { background: #2a1654; --ink: #faf6ff; --muted: #dccdf7; --primary: #d8c2ff; --button-text: #2a1654; color: #faf6ff; border-radius: 48px; }
+.peludo .contact-panel .btn-secondary { color: #faf6ff; border-color: #faf6ff; }
+.peludo .contact-panel .btn-secondary:hover { background: #faf6ff; color: #2a1654; }
+.peludo .contact-panel .location { border-left-color: rgba(250,246,255,.3); }
+.peludo summary { font-weight: 700; }
+.peludo details { border-bottom: 2px solid var(--surface); }
+.peludo footer { border-top: 0; }
+@media (max-width: 700px) { .peludo h1 { font-size: clamp(2.8rem, 13vw, 3.8rem); } .peludo-hero { border-radius: 0 0 36px 36px; } .peludo-hero .photo { box-shadow: 0 0 0 8px #fff; } }

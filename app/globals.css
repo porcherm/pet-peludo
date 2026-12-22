@@ -892,6 +892,31 @@ footer .btn.btn-secondary:hover {
   }
 }
 
+/* Alvos de toque de pelo menos 44px e legendas legíveis (ui-ux-pro-max: touch-target-size, readable-font-size) */
+.text-link,
+button.bare,
+footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+}
+summary {
+  padding-block: 0.85rem;
+  min-height: 44px;
+}
+@media (max-width: 700px) {
+  nav a {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+}
+.photo figcaption,
+figcaption {
+  font-size: 0.8125rem;
+}
+
 /* Pet Peludo — fofura: violeta e lavanda, formas de pelo/blob, tipografia arredondada. */
 :root { --primary: #6d3fc0; --dark: #2f1a5c; --background: #faf6ff; --ink: #2f1a5c; --surface: #eadcff; --muted: #594a7e; --button-text: #fff; }
 .peludo { --button-radius: 999px; --image-radius: 58% 42% 55% 45% / 48% 56% 44% 52%; --card-radius: 36px; --icon-radius: 50% 40% 50% 40%; --footer-bg: #2a1654; --card-bg: #fff; }

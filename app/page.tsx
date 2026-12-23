@@ -27,6 +27,14 @@ export default function Home() {
         </div>
       </section>
       <section className="section wrap editorial">
+        <p className="eyebrow">Cuidado que aparece</p>
+        <h2>Para sair leve, limpo e ainda mais peludo.</h2>
+        <p>
+          Consulte as opções de banho e estética e converse sobre o cuidado
+          mais adequado para o momento do seu pet.
+        </p>
+      </section>
+      <section className="section wrap editorial">
         <Heading title="Cuidado em cada etapa" description={business.intro} />
         <ContactButton>Consultar cuidados</ContactButton>
       </section>
